@@ -152,8 +152,8 @@ func TestWALCheckpoint_KeepsSeriesRecordOfSeriesDeletedAfterItsOOOChunks(t *test
 	require.NotNil(t, s, "the series must stay in the head for its in-order data")
 	require.Nil(t, s.ooo)
 
-	// A head truncation, as an early compaction does, deletes the series, and WAL checkpoints with
-	// a mint below the out-of-order sample follow.
+	// A head truncation deletes the series, and WAL checkpoints with a mint below the out-of-order
+	// sample follow.
 	require.NoError(t, db.head.truncateMemory(oooTime-500))
 	require.Nil(t, db.head.series.getByID(chunks.HeadSeriesRef(deletedRef)))
 	_, firstCheckpoint, err := wlog.LastCheckpoint(db.head.wal.Dir())
